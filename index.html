@@ -5,7 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Course</title>
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
-    <link rel="stylesheet" href="./course-styles.css" />
+    <link rel="stylesheet" href="./course-styles.css">
+
+    <!-- Remove style for production, used for track select buttons -->
+    <style>
+      .track-selector-container {
+        margin: 24px 0;
+        padding: 16px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+      }
+      .track-selector-container h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-family: sans-serif;
+        font-size: 1.6rem;
+        color: #495057;
+      }
+      .track-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        margin-right: 12px;
+        font-family: sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #495057;
+        background-color: #ffffff;
+        border: 2px solid #ced4da;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+      }
+      .track-btn:hover {
+        color: #212529;
+        background-color: #e9ecef;
+        border-color: #adb5bd;
+      }
+      .track-btn:focus-visible {
+        outline: 3px solid #9ec5fe;
+        outline-offset: 1px;
+      }
+      .track-btn.active {
+        color: #ffffff;
+        background-color: #0d6efd; /* Modern blue accent */
+        border-color: #0d6efd;
+        box-shadow: 0 4px 6px rgba(13, 110, 253, 0.15);
+      }
+      .track-btn.active:hover {
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+      }
+    </style>
+    <!-- Remove style for production, used for track select buttons -->
+
   </head>
   <body class="preload">
     <script>
@@ -20,16 +75,43 @@
         <h1 id="mainTitle">Title</h1>
       </div>
       <div class="split-right">
-        <img id="courseLogo" alt="Online Learning logo" />
+        <img id="courseLogo" alt="Online Learning logo">
       </div>
     </header>
     <div class="dashboard-wrapper">
       <div id="dashTextAnchor"></div>
+
+      <!-- Remove buttons for production, used with track select buttons -->
+      <div class="track-selector-container">
+        <h3>Select Your Course Track:</h3>
+        <button onclick="switchTrack('A')" id="btnTrackA" class="track-btn">Track A: Standard</button>
+        <button onclick="switchTrack('B')" id="btnTrackB" class="track-btn">Track B: Alternative</button>
+      </div>
+      <!-- Remove buttons for production, used with track select buttons -->
+
       <div class="dash-modules">
         <div id="dashboardProgressContainer"></div>
         <ul id="mainCourseList"></ul>
       </div>
     </div>
+
+    <!-- Remove script for production, used with track select buttons -->
+    <script>
+      function switchTrack(trackLetter) {
+        localStorage.setItem("selectedCourseTrack", trackLetter);
+        window.location.reload();
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        const activeTrack = localStorage.getItem("selectedCourseTrack") || "A";
+        if (activeTrack === "A") {
+          document.getElementById("btnTrackA").classList.add("active");
+        } else {
+          document.getElementById("btnTrackB").classList.add("active");
+        }
+      });
+    </script>
+    <!-- Remove script for production, used with track select buttons -->
+
     <script defer src="./index-data.js"></script>
     <script defer src="./course-engine.js"></script>
   </body>

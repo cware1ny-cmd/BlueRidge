@@ -24,6 +24,16 @@ const PROGRESS_ICON_SVG = `<svg aria-label="Course Progress" class="progress-cir
   <path class="progress-fail" clip-rule="evenodd" d="M9.46967 10.5303C9.76256 10.8232 10.2374 10.8232 10.5303 10.5303C10.8232 10.2374 10.8232 9.76256 10.5303 9.46967L9.06066 8L10.5303 6.53033C10.8232 6.23744 10.8232 5.76256 10.5303 5.46967C10.2374 5.17678 9.76256 5.17678 9.46967 5.46967L8 6.93934L6.53033 5.46967C6.23744 5.17678 5.76256 5.17678 5.46967 5.46967C5.17678 5.76256 5.17678 6.23744 5.46967 6.53033L6.93934 8L5.46967 9.46967C5.17678 9.76256 5.17678 10.2374 5.46967 10.5303C5.76256 10.8232 6.23744 10.8232 6.53033 10.5303L8 9.06066L9.46967 10.5303Z" fill-rule="evenodd"></path>
 </svg>`;
 
+// CONSTANT FOR CHEVRON ARROW LEFT
+const ARROW_LEFT_SVG = `<svg aria-hidden="true" fill="currentColor" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+  <path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path>
+</svg>`;
+
+// CONSTANT FOR CHEVRON ARROW RIGHT
+const ARROW_RIGHT_SVG = `<svg aria-hidden="true" fill="currentColor" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+  <path fill="currentColor" d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"></path>
+</svg>`;
+
 // =========================================================================
 // 2. POPULATE METADATA & BUILD MODULE LISTS
 // =========================================================================
@@ -219,7 +229,7 @@ function renderActiveModuleContent(data) {
 
       case "image":
         componentWrapper.className = block.style || "standard-image";
-        componentWrapper.innerHTML = `<img src="${block.url}" alt="${block.altText || "Content Asset"}">`;
+        componentWrapper.innerHTML = `<img src="./images/${block.url}" alt="${block.altText || "Content Asset"}">`;
         break;
 
       case "mod-num-list":
@@ -288,50 +298,77 @@ function renderActiveModuleContent(data) {
 
       case "process-carousel":
         componentWrapper.className = "process-carousel-component";
-        
-        // 1. Build out individual step layouts safely
+        const totalStepsCount = block.steps.length + 2; // Intro + Steps + Summary
+
+        // 1. Build out individual step layouts with top-overlapping label tabs
         const introMarkup = `
           <div class="carousel-step active-step" data-step-index="0">
+            <span class="carousel-step-tab">Introduction</span>
             <h3>${block.intro.title}</h3>
             <p>${block.intro.text}</p>
           </div>
         `;
 
-        const stepsMarkup = block.steps.map((step, index) => `
+        const stepsMarkup = block.steps
+          .map(
+            (step, index) => `
           <div class="carousel-step" data-step-index="${index + 1}">
-            <h3>Step ${index + 1}: ${step.title}</h3>
+            <span class="carousel-step-tab">Step ${index + 1}</span>
+            <h3>${step.title}</h3>
             <p>${step.text}</p>
           </div>
-        `).join("");
+        `
+          )
+          .join("");
 
         const summaryMarkup = `
           <div class="carousel-step" data-step-index="${block.steps.length + 1}">
+            <span class="carousel-step-tab">Summary</span>
             <h3>${block.summary.title}</h3>
             <p>${block.summary.text}</p>
           </div>
         `;
 
-        // 2. Build the control panel indicators (dots)
-        const totalStepsCount = block.steps.length + 2; // Intro + Steps + Summary
-        let dotsMarkup = "";
+        // 2. Build the bottom numbered pagination (Arrow icon for Intro, numbers for Steps, Check icon for Summary)
+        let paginationMarkup = "";
         for (let i = 0; i < totalStepsCount; i++) {
-          dotsMarkup += `<button class="carousel-dot ${i === 0 ? 'active-dot' : ''}" data-target-index="${i}" aria-label="Go to slide ${i + 1}"></button>`;
+          let labelContent = "";
+          if (i === 0) {
+            labelContent = "›";
+          } else if (i === totalStepsCount - 1) {
+            labelContent = "✓";
+          } else {
+            labelContent = `${i}`;
+          }
+
+          paginationMarkup += `
+            <button class="carousel-page-dot ${i === 0 ? "active-dot" : ""}" data-target-index="${i}" aria-label="Go to slide ${i + 1}">
+              ${labelContent}
+            </button>
+          `;
         }
 
         // 3. Assemble complete structural inner HTML
         componentWrapper.innerHTML = `
-          <div class="carousel-container">
-            <div class="carousel-slides-window">
-              ${introMarkup}
-              ${stepsMarkup}
-              ${summaryMarkup}
-            </div>
-            <div class="carousel-controls-bar">
-              <button class="carousel-nav-btn prev-btn" disabled aria-label="Previous step">← Prev</button>
-              <div class="carousel-dots-indicator">
-                ${dotsMarkup}
+          <div class="carousel-outer-stage">
+            <button class="carousel-circle-btn prev-btn" disabled aria-label="Previous step">
+              ${ARROW_LEFT_SVG}
+            </button>
+            
+            <div class="carousel-inner-card">
+              <div class="carousel-slides-window">
+                ${introMarkup}
+                ${stepsMarkup}
+                ${summaryMarkup}
               </div>
-              <button class="carousel-nav-btn next-btn" aria-label="Next step">Next →</button>
+            </div>
+
+            <button class="carousel-circle-btn next-btn" aria-label="Next step">
+              ${ARROW_RIGHT_SVG}
+            </button>
+
+            <div class="carousel-pagination-bar">
+              ${paginationMarkup}
             </div>
           </div>
         `;
@@ -339,28 +376,23 @@ function renderActiveModuleContent(data) {
         // 4. Bind interactive state engine behaviors
         let currentActiveSlideIndex = 0;
         const allSlides = componentWrapper.querySelectorAll(".carousel-step");
-        const allDots = componentWrapper.querySelectorAll(".carousel-dot");
+        const allDots = componentWrapper.querySelectorAll(".carousel-page-dot");
         const prevButton = componentWrapper.querySelector(".prev-btn");
         const nextButton = componentWrapper.querySelector(".next-btn");
 
         const updateCarouselView = (targetIndex) => {
-          // Clear active classes from old slide and dot nodes
           allSlides[currentActiveSlideIndex].classList.remove("active-step");
           allDots[currentActiveSlideIndex].classList.remove("active-dot");
 
-          // Update tracking variable to target position
           currentActiveSlideIndex = targetIndex;
 
-          // Assign active classes to new nodes
           allSlides[currentActiveSlideIndex].classList.add("active-step");
           allDots[currentActiveSlideIndex].classList.add("active-dot");
 
-          // Enforce boundary configurations for buttons
           prevButton.disabled = currentActiveSlideIndex === 0;
           nextButton.disabled = currentActiveSlideIndex === totalStepsCount - 1;
         };
 
-        // Navigation click event bindings
         prevButton.addEventListener("click", () => {
           if (currentActiveSlideIndex > 0) {
             updateCarouselView(currentActiveSlideIndex - 1);
@@ -373,7 +405,6 @@ function renderActiveModuleContent(data) {
           }
         });
 
-        // Direct dot navigation selection binding
         allDots.forEach((dot) => {
           dot.addEventListener("click", (e) => {
             const indexValue = parseInt(e.currentTarget.getAttribute("data-target-index"), 10);
@@ -451,7 +482,7 @@ function renderActiveModuleContent(data) {
             // Display targeted incorrect feedback. Do not lock options or reveal correct item.
             feedbackBox.className = "quiz-feedback-box feedback-error";
             feedbackBox.innerHTML = `
-              <strong>Incorrect</strong>
+              <strong>Wrong</strong>
               <p>${chosenOption.feedback}</p>
               <p class="quiz-retry-prompt">Please review your choice and try again.</p>
             `;
@@ -478,7 +509,7 @@ function renderActiveModuleContent(data) {
         if (displayMode === "embed") {
           viewerMarkup = `
             <div class="pdf-viewer-window">
-              <iframe src="${pdfUrl}" title="Embedded Document" type="application/pdf" width="100%" height="100%">
+              <iframe src="./${pdfUrl}" title="Embedded Document" type="application/pdf" width="100%" height="100%">
                 <p>Your browser does not support inline PDFs. Please use the button below to view the file.</p>
               </iframe>
             </div>
@@ -488,13 +519,13 @@ function renderActiveModuleContent(data) {
         // 2. Assemble structural markup footprint
         componentWrapper.innerHTML = `
           <div class="pdf-container ${displayMode}-layout">
-            ${viewerMarkup}
             <div class="pdf-action-footer">
-              <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">
+              <a href="./${pdfUrl}" target="_blank" rel="noopener noreferrer" class="pdf-download-btn">
                 <span>Open / Download PDF</span>
                 <span class="pdf-btn-arrow">↗</span>
               </a>
             </div>
+            ${viewerMarkup}
           </div>
         `;
         break;
@@ -590,7 +621,7 @@ function renderList(containerElement, dynamicViewClass) {
       componentStructureOpening = `<div class="course-list-link placement-locked-wrapper">`;
       componentStructureClosing = `</div>`;
     } else {
-      componentStructureOpening = `<a href="module.html?id=${module.id}" class="course-list-link">`;
+      componentStructureOpening = `<a href="./module.html?id=${module.id}" class="course-list-link">`;
       componentStructureClosing = `</a>`;
     }
 

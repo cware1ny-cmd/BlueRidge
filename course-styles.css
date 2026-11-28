@@ -14,7 +14,7 @@
 
   --sidebar-width: 280px;
   --max-dash-width: 660px;
-  --max-content-width: 760px;
+  --max-content-width: 780px;
   --transition-speed: 0.3s;
 }
 
@@ -66,8 +66,8 @@ html {
 
 body {
   font-family: "brsMerriweatherReg", serif;
-  font-size: 1.6rem;
-  line-height: 1.6;
+  font-size: 1.7rem;
+  line-height: 3.3rem;
 }
 
 h1,
@@ -76,21 +76,23 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "brsLatoBlack", sans-serif;
+  font-family: "brsLatoReg", sans-serif;
+  font-weight: 700;
 }
 
 h1 {
-  border-bottom: 3px solid var(--color-primary);
+  border-bottom: 0.4rem solid var(--color-primary);
   margin-top: 1rem;
   margin-bottom: 4rem;
   padding-bottom: 2rem;
-  line-height: 1.4;
+  font-size: 4rem;
+  line-height: 4.8rem;
 }
 
 h2 {
-  color: var(--color-primary);
   margin-bottom: 1rem;
-  line-height: 1.4;
+  font-size: 3.2rem;
+  line-height: 4rem;
 }
 
 h3 {
@@ -98,7 +100,7 @@ h3 {
 }
 
 p {
-  line-height: 1.6;
+  /* line-height: 1.8; */
 }
 
 /* ==================================================
@@ -184,7 +186,7 @@ p {
 .main-text {
   width: 100%;
   max-width: var(--max-content-width);
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 1rem 1rem;
   flex-shrink: 0;
   border: 1px solid #dcdcdc;
@@ -193,7 +195,7 @@ p {
 .main-continue {
   width: 100%;
   max-width: var(--max-content-width);
-  margin: 2rem auto 4rem auto;
+  margin: 4rem auto 6rem auto;
   padding: 1rem 1rem;
   flex-shrink: 0;
   border: 1px solid #dcdcdc;
@@ -206,11 +208,10 @@ p {
 }
 
 .module-sequence-tracker {
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 400;
   color: #718096; /* Slate gray styling */
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06rem;
 }
 
 /* ==========================================
@@ -657,7 +658,7 @@ body.sidebar-collapsed .toggle-btn::after {
 .accordion-block {
   width: 100%;
   max-width: var(--max-content-width);
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 0 0;
   border: 1px solid #dee2e6;
   border-radius: 4px;
@@ -680,12 +681,17 @@ body.sidebar-collapsed .toggle-btn::after {
 .trigger {
   font-weight: bold;
   background: white;
-  padding: 1.5rem 2rem;
+  padding: 2rem 2rem;
   color: #1a202c;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: "brsLatoReg", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.5rem;
+  letter-spacing: 0.06rem;
   list-style: none;
   transition:
     background 0.2s ease,
@@ -696,8 +702,12 @@ body.sidebar-collapsed .toggle-btn::after {
   display: none;
 }
 
+.item[open] {
+  border-left: 3px solid var(--color-primary); /* Single continuous left border */
+}
+
 .item[open] .trigger {
-  padding-left: 1.5rem;
+  padding-left: 2rem;
 }
 
 .trigger:hover {
@@ -707,7 +717,8 @@ body.sidebar-collapsed .toggle-btn::after {
 .trigger::after {
   content: "+";
   color: #a0aec0;
-  font-weight: normal;
+  font-size: 3rem;
+  font-weight: 300;
 }
 
 .item[open] .trigger::after {
@@ -717,16 +728,17 @@ body.sidebar-collapsed .toggle-btn::after {
 
 .item .text {
   display: none;
-  padding: 1.5rem;
+  padding: 2rem;
   color: #4a5568;
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 2.4rem;
 }
 
 .item[open] .text {
   display: block;
-  border-left: 3px solid var(--color-primary);
-  margin-left: 0.5rem;
   background-color: #f8fafc;
-  padding: 1.5rem 2rem;
+  padding: 2rem 2rem;
   color: #4a5568;
 }
 
@@ -748,7 +760,7 @@ body.sidebar-collapsed .toggle-btn::after {
   border: none;
   border-radius: 8px;
   padding: 16px 24px;
-  margin: 2rem 0 2rem 0;
+  margin: 1rem 0;
   cursor: pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   transition:
@@ -834,20 +846,19 @@ body.sidebar-collapsed .toggle-btn::after {
    ========================================== */
 .flashcards-block {
   width: 100%;
-  max-width: var(--max-content-width);
-  margin: 2rem auto;
-  padding: 0 2rem;
+  max-width: 860px;
+  margin: 3rem auto;
+  padding: 0;
   box-sizing: border-box;
-  
-  /* Flex layout centers multiple cards vertically, row by row */
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
 }
 
 .flashcard-component {
-  width: 100%;
+  flex: 0 1 calc(33.333% - 0.2rem);
+  min-width: 280px;
   margin: 0;
   display: flex;
   justify-content: center;
@@ -856,8 +867,8 @@ body.sidebar-collapsed .toggle-btn::after {
 
 .flashcard-container {
   width: 100%;
-  max-width: 500px;
-  height: 220px; /* Slightly heightened to clear line-height variations cleanly */
+  max-width: 280px;
+  height: 280px; /* Slightly heightened to clear line-height variations cleanly */
   perspective: 1000px;
   cursor: pointer;
 }
@@ -867,14 +878,15 @@ body.sidebar-collapsed .toggle-btn::after {
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
+transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-  border-radius: 8px;
+  border-radius: 0.8rem;
 }
 
 /* Toggle flip class added via JavaScript listener */
 .flashcard-container.flipped .flashcard-card {
-  transform: rotateY(180deg);
+  transform: rotateY(-180deg);
 }
 
 .flashcard-face {
@@ -886,7 +898,6 @@ body.sidebar-collapsed .toggle-btn::after {
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  border-radius: 8px;
   box-sizing: border-box;
   text-align: center;
 }
@@ -894,19 +905,24 @@ body.sidebar-collapsed .toggle-btn::after {
 .flashcard-front {
   background-color: #ffffff;
   color: #2d3748;
-  border: 2px solid var(--color-border);
-  font-family: "brsLatoBlack", sans-serif;
-  font-size: 1.4rem;
-  letter-spacing: 0.02em;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  font-family: "brsLatoReg", sans-serif;
+  font-size: 2.9rem;
+  font-weight: 300;
+  line-height: 3.5rem;
 }
 
 .flashcard-back {
-  background-color: var(--color-primary);
-  color: #ffffff;
+  background-color: #fafafa;
+  color: #000000;
+  text-align: left;
   transform: rotateY(180deg);
-  border: 2px solid var(--color-primary);
-  font-size: 1.3rem;
-  line-height: 1.6;
+  border: 1px solid var(--color-border);
+  font-family: "brsLatoReg", sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 3rem;
 }
 
 /* Hover effect to hint interactivity before clicking */
@@ -914,22 +930,50 @@ body.sidebar-collapsed .toggle-btn::after {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
 }
 
+@media (min-width: 960px) {
+  .flashcards-block {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ==========================================
    15. PROCESS CAROUSEL
    ========================================== */
 .process-carousel-component {
-  max-width: var(--max-content-width);
-  margin: 2rem auto;
-  padding: 2rem;
-  background: #f7fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-sizing: border-box;    /* Ensures internal padding stays inside the 760px limit */
+  width: 100%;
+  max-width: 860px;
+  margin: 3rem auto;
+  box-sizing: border-box;
+}
+
+/* Outer Container (Light gray stage background) */
+.carousel-outer-stage {
+  position: relative;
+  background-color: #f4f5f7;
+  border: 1px solid var(--color-border, #dee2e6);
+  padding: 5.5rem 7.5rem 2.5rem 7.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Inner White Card (Smaller and centered inside the outer container) */
+.carousel-inner-card {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 4.2rem 4rem 3.5rem 4rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .carousel-slides-window {
-  position: relative;
-  min-height: 160px; /* Prevents layout layout-shifting between layout content updates */
+  width: 100%;
 }
 
 .carousel-step {
@@ -938,53 +982,147 @@ body.sidebar-collapsed .toggle-btn::after {
 
 .carousel-step.active-step {
   display: block;
-  animation: fadeIn 0.3s ease-in-out;
+  animation: fadeIn 0.25s ease-in-out;
 }
 
-.carousel-controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+/* Overlapping Top Center Tab (Introduction / Step X / Summary) */
+.carousel-step-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-primary, #0076d6);
+  color: #ffffff;
+  font-family: "brsLatoBlack", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.6rem 2rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
-.carousel-nav-btn {
-  padding: 0.5rem 1rem;
-  background-color: #0076d6;
+.carousel-step h3 {
+  font-family: "brsLatoReg", sans-serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 3.1rem;
+  color: #1a202c;
+  margin: 0 0 1.4rem 0;
+}
+
+.carousel-step p {
+  font-family: "brsMerriweatherReg", serif;
+  font-size: 1.6rem;
+  line-height: 2.8rem;
+  color: #2d3748;
+  margin: 0;
+}
+
+/* Circular Side Navigation Arrows */
+.carousel-circle-btn {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background-color: #1a202c;
   color: #ffffff;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.carousel-nav-btn:disabled {
-  background-color: #cbd5e0;
-  cursor: not-allowed;
-}
-
-.carousel-dots-indicator {
   display: flex;
-  gap: 0.5rem;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: none;
-  background-color: #cbd5e0;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  z-index: 10;
 }
 
-.carousel-dot.active-dot {
-  background-color: #0076d6;
+.carousel-circle-btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  display: block;
+}
+
+.carousel-circle-btn.prev-btn {
+  left: 1.6rem;
+}
+
+.carousel-circle-btn.next-btn {
+  right: 1.6rem;
+}
+
+.carousel-circle-btn:hover:not(:disabled) {
+  background-color: var(--color-primary, #0076d6);
+}
+
+.carousel-circle-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bottom Numbered Pagination Bar */
+.carousel-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+.carousel-page-dot {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background-color: transparent;
+  color: #2d3748;
+  font-family: "brsLatoReg", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-page-dot:hover {
+  background-color: #e2e8f0;
+}
+
+.carousel-page-dot.active-dot {
+  border-color: #1a202c;
+  background-color: #ffffff;
+  color: #1a202c;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-outer-stage {
+    padding: 4.5rem 4.8rem 2rem 4.8rem;
+  }
+  .carousel-inner-card {
+    padding: 3.5rem 2.2rem 2.5rem 2.2rem;
+  }
+  .carousel-circle-btn {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+  .carousel-circle-btn.prev-btn {
+    left: 0.7rem;
+  }
+  .carousel-circle-btn.next-btn {
+    right: 0.7rem;
+  }
 }
 
 /* ==========================================
@@ -992,7 +1130,7 @@ body.sidebar-collapsed .toggle-btn::after {
    ========================================== */
 .quiz-component {
   max-width: var(--max-content-width);
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 0;
   box-sizing: border-box;    /* Ensures internal padding stays inside the 760px limit */
 }
@@ -1001,29 +1139,29 @@ body.sidebar-collapsed .toggle-btn::after {
   background: var(--card-bg, #ffffff);
   border: 1px solid var(--border-color, #e2e8f0);
   border-radius: 0.8rem;
-  padding: 2rem;
+  padding: 1rem 2rem 2rem 2rem;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
 }
 
 .quiz-question-header h2 {
-  font-size: 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06rem;
   color: var(--text-muted, #718096);
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.4rem 0;
 }
 
 .quiz-question-text {
-  font-weight: 600;
   color: var(--text-main, #2d3748);
-  margin: 0 0 1.5rem 0;
-  line-height: 1.5;
+  margin: 0 0 2.4rem 0;
+  line-height: 3.3rem;
 }
 
 .quiz-choices-form {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.5rem;
 }
 
 .quiz-choice-item {
@@ -1033,7 +1171,7 @@ body.sidebar-collapsed .toggle-btn::after {
 .quiz-choice-label {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 1rem;
   padding: 1rem;
   background: var(--bg-hover, #f8fafc);
   border: 1px solid var(--border-color, #e2e8f0);
@@ -1056,7 +1194,7 @@ body.sidebar-collapsed .toggle-btn::after {
   /* 2. Force precise pixel mapping using your preferred dimensions */
   width: 1.6rem;
   height: 1.6rem;
-  margin-top: 0.1rem;
+  margin-top: 0.6rem;
   flex-shrink: 0; /* Prevents the circle from squishing if text wraps */
 
   /* 3. Build a completely predictable, scalable custom base circle */
@@ -1096,7 +1234,7 @@ body.sidebar-collapsed .toggle-btn::after {
 
 .quiz-choice-text {
   color: var(--text-main, #2d3748);
-  line-height: 1.4;
+  line-height: 2.8rem;
 }
 
 /* Button & Action Areas */
@@ -1164,7 +1302,7 @@ body.sidebar-collapsed .toggle-btn::after {
 
 .quiz-retry-prompt {
   margin-top: 0.5rem !important;
-  font-size: 1rem;
+  font-size: 1.4rem;
   font-style: italic;
   opacity: 0.85;
 }
@@ -1273,7 +1411,7 @@ body.sidebar-collapsed .toggle-btn::after {
 .tabbed-panel-block {
   width: 100%;
   max-width: var(--max-content-width);
-  margin: 2rem auto;
+  margin: 3rem auto;
   padding: 0;
   box-sizing: border-box;
 }

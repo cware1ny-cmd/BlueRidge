@@ -15,7 +15,7 @@ window.CourseMetadata = {
 // =========================================================================
 // 2. COURSE STRUCTURE & MODULE MANIFEST
 // =========================================================================
-window.CourseManifest = [
+window.CourseManifestA = [
   { id: "1", title: "Text Blocks", data: "brs01-data.js", iconType: "lesson" },
   { id: "2", title: "Objective/Bulleted Lists", data: "brs02-data.js", iconType: "lesson" },
   { id: "3", title: "Accordions", data: "brs03-data.js", iconType: "lesson" },
@@ -23,12 +23,35 @@ window.CourseManifest = [
   { id: "5", title: "Process Carousels", data: "brs05-data.js", iconType: "lesson" },
   { id: "6", title: "Tabbed Panels", data: "brs06-data.js", iconType: "lesson" },
   { id: "7", title: "Questions", data: "brs07-data.js", iconType: "lesson" },
-  { id: "8", title: "Full Width Images", data: "brs08-data.js", iconType: "lesson" },
-  { id: "9", title: "Hero Images", data: "brs09-data.js", iconType: "lesson" },
-  { id: "10", title: "Standard Images", data: "brs10-data.js", iconType: "lesson" },
-  { id: "11", title: "PDF Document", data: "brs11-data.js", iconType: "lesson" },
-  { id: "12", title: "Blank Elements", data: "brs12-data.js", iconType: "lesson" }
+  { id: "8", title: "Images", data: "brs08-data.js", iconType: "lesson" },
+  { id: "9", title: "PDF Document", data: "brs09-data.js", iconType: "lesson" },
+  { id: "10", title: "Blank Elements", data: "brs10-data.js", iconType: "lesson" }
 ];
+
+window.CourseManifestB = [
+  { id: "1", title: "System Introduction", data: "rcic01-data.js", iconType: "lesson" },
+  { id: "2", title: "System Purpose and Safety Significance", data: "rcic02-data.js", iconType: "lesson" },
+  { id: "3", title: "System Overview and Physical Arrangement", data: "rcic03-data.js", iconType: "lesson" },
+  { id: "4", title: "Simplified Block Diagram", data: "rcic04-data.js", iconType: "lesson" },
+  { id: "5", title: "Major Components", data: "rcic05-data.js", iconType: "lesson" },
+  { id: "6", title: "Power Supplies", data: "rcic06-data.js", iconType: "lesson" },
+  { id: "7", title: "Indications, Controls, Interlocks, and Alarms", data: "rcic07-data.js", iconType: "lesson" },
+  { id: "8", title: "Response to Component Failures", data: "rcic08-data.js", iconType: "lesson" },
+  { id: "9", title: "Interrelated Plant Systems", data: "rcic09-data.js", iconType: "lesson" },
+  { id: "10", title: "Response to Loss of Interrelated Systems", data: "rcic10-data.js", iconType: "lesson" },
+  { id: "11", title: "Plant Impacts for Loss of System", data: "rcic11-data.js", iconType: "lesson" },
+  { id: "12", title: "Malfunctions and Immediate System Effects", data: "rcic12-data.js", iconType: "lesson" },
+  { id: "13", title: "Falure Propagation and Cascading Effects", data: "rcic13-data.js", iconType: "lesson" },
+  { id: "14", title: "Operational Procedures and Surveillance Testing", data: "rcic14-data.js", iconType: "lesson" },
+  { id: "15", title: "Response During Abnormal Transients and Emergencies", data: "rcic15-data.js", iconType: "lesson", },
+  { id: "16", title: "Tech Specs and Regulatory Documents", data: "rcic16-data.js", iconType: "lesson" },
+  { id: "17", title: "Human Performance and Error Prevention", data: "rcic17-data.js", iconType: "lesson" },
+  { id: "18", title: "Learning from Industry Events", data: "rcic18-data.js", iconType: "lesson" },
+  { id: "19", title: "Practice Quiz", data: "rcic19-data.js", iconType: "quiz" }
+];
+
+let savedTrack = localStorage.getItem("selectedCourseTrack") || "A";
+window.CourseManifest = savedTrack === "B" ? window.CourseManifestB : window.CourseManifestA;
 
 // Automated context engine using URL query parameters
 (function () {
