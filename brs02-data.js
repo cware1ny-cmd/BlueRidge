@@ -8,9 +8,9 @@ window.ModuleData = {
     {
       type: "mod-num-list",
       items: [
-        "text",
-        "text",
-        "text"
+        "list",
+        "list",
+        "list"
       ]
     },
     {
@@ -21,8 +21,9 @@ window.ModuleData = {
     {
       type: "mod-bullet-list",
       items: [
-        "text",
-        "text"
+        "list",
+        "list",
+        "list"
       ]
     },
     {

@@ -10,15 +10,15 @@ window.ModuleData = {
       panels: [
         {
           heading: "tab",
-          text: "text",
+          text: "text"
         },
         {
           heading: "tab",
-          text: "text",
+          text: "text"
         },
         {
           heading: "tab",
-          text: "text",
+          text: "text"
         }
       ]
     },
