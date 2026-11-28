@@ -8,7 +8,7 @@ window.ModuleData = {
     {
       type: "pdf",
       mode: "embed",
-      url: "rcic-text.pdf"
+      url: "test.pdf"
     }
   ]
 };
