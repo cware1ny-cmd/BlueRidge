@@ -13,7 +13,7 @@ window.ModuleData = {
     {
       type: "image",
       style: "full-width",
-      url: "img-02-01.jpg",
+      url: "./img-02-01.jpg",
       altText: "Image 02-01"
     },
     {
@@ -24,7 +24,7 @@ window.ModuleData = {
     {
       type: "image",
       style: "hero",
-      url: "img-02-01.jpg",
+      url: "./img-02-01.jpg",
       altText: "Image 02-01"
     },
     {
@@ -35,7 +35,7 @@ window.ModuleData = {
     {
       type: "image",
       style: "standard",
-      url: "img-02-01.jpg",
+      url: "./img-02-01.jpg",
       altText: "Image 02-01"
     },
     {
