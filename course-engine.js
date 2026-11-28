@@ -229,7 +229,7 @@ function renderActiveModuleContent(data) {
 
       case "image":
         componentWrapper.className = block.style || "standard-image";
-        componentWrapper.innerHTML = `<img src="images/${block.url}" alt="${block.altText || "Content Asset"}">`;
+        componentWrapper.innerHTML = `<img src="./${block.url}" alt="${block.altText || "Content Asset"}">`;
         break;
 
       case "mod-num-list":
